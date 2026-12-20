@@ -1,11 +1,18 @@
 {
   "company": {
     "name": "BITSTREAM",
-    "full_name": "BITSTREAM IT INFRASTRUCTURE",
+    "full_name": "«BITSTREAM» MChJ",
+    "legalNames": {
+      "ru": "ООО «BITSTREAM»",
+      "uz": "«BITSTREAM» MChJ",
+      "en": "BITSTREAM LLC"
+    },
+    "taxId": "312943133",
+    "productUrl": "https://mkadr.uz/",
     "tagline": {
-      "uz": "Server, tarmoq, xavfsizlik, virtualizatsiya va IT autsorsing xizmatlari",
-      "ru": "Серверы, сети, безопасность, виртуализация и IT-аутсорсинг",
-      "en": "Servers, networking, security, virtualization, and IT outsourcing"
+      "ru": "Разработчик и издатель облачной платформы mkadr.",
+      "uz": "mkadr bulutli platformasini ishlab chiqamiz va nashr etamiz.",
+      "en": "Developer and publisher of the mkadr cloud platform."
     },
     "domain": "bit-stream.uz",
     "email": "info@bit-stream.uz",
@@ -17,6 +24,10 @@
       "uz": "Toshkent, O‘zbekiston",
       "ru": "Ташкент, Узбекистан",
       "en": "Tashkent, Uzbekistan"
+    },
+    "analytics": {
+      "ga": "G-HYNRQTZC4R",
+      "ym": "108738410"
     }
   }
 }

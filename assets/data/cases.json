@@ -1,80 +1,50 @@
 [
   {
     "title": {
-      "ru": "Серверы и общие папки",
-      "uz": "Serverlar va umumiy papkalar",
-      "en": "Servers and shared folders"
+      "ru": "Планирование смен",
+      "uz": "Smenalarni rejalashtirish",
+      "en": "Shift planning"
     },
     "summary": {
-      "ru": "Настройка учётных записей, доступа к файлам и нужных служб Windows или Linux.",
-      "uz": "Windows yoki Linux xizmatlari, foydalanuvchilar va umumiy fayllarga kirishni sozlash.",
-      "en": "Configure users, file access and the Windows or Linux services a team needs."
-    },
-    "image": "assets/img/cases/task_servers.webp"
+      "ru": "Руководитель составляет график и видит, кто и когда должен выйти на работу.",
+      "uz": "Rahbar ish jadvalini tuzadi va har bir xodim qaysi smenada ishlashini ko‘radi.",
+      "en": "Managers create a schedule and see who is due to work each shift."
+    }
   },
   {
     "title": {
-      "ru": "Видеонаблюдение",
-      "uz": "Videokuzatuv",
-      "en": "Video surveillance"
+      "ru": "Отметки в мобильном приложении",
+      "uz": "Mobil ilovada davomatni qayd etish",
+      "en": "Mobile clock-in and clock-out"
     },
     "summary": {
-      "ru": "Подбор расположения камер, настройка записи и прав просмотра.",
-      "uz": "Kameralar joylashuvi, yozib olish va ko‘rish huquqlarini sozlash.",
-      "en": "Plan camera placement and configure recording and viewing permissions."
-    },
-    "image": "assets/img/cases/task_cctv.jpg"
+      "ru": "Сотрудник отмечает приход и уход. Приложение проверяет, находится ли он в заданной геозоне, и запрашивает фото для подтверждения.",
+      "uz": "Xodim ishga kelgan va ketgan vaqtini belgilaydi. Ilova xodim belgilangan hududda ekanini tekshiradi va tasdiqlash uchun surat so‘raydi.",
+      "en": "Employees record when they start and finish work. The app checks whether they are within the designated area and asks for a photo to verify each entry."
+    }
   },
   {
     "title": {
-      "ru": "Резервные копии",
-      "uz": "Zaxira nusxalar",
-      "en": "Data backups"
+      "ru": "Учёт рабочего времени",
+      "uz": "Ish vaqtini hisobga olish",
+      "en": "Time and attendance"
     },
     "summary": {
-      "ru": "Выбор данных для копирования, хранение отдельных копий и проверка восстановления.",
-      "uz": "Qaysi ma’lumot nusxalanishini, nusxalar saqlanishini va tiklashni tekshirish.",
-      "en": "Choose what to back up, keep separate copies and test restores."
-    },
-    "image": "assets/img/cases/task_backup.png"
+      "ru": "Специалист по кадрам сравнивает график с фактическими отметками и проверяет отработанные часы в табеле.",
+      "uz": "Kadrlar bo‘limi mutaxassisi davomat ma’lumotlarini ish jadvali bilan solishtiradi va tabeldagi ish soatlarini tekshiradi.",
+      "en": "HR staff compare attendance records with scheduled shifts and review hours worked in the timesheet."
+    }
   },
   {
     "title": {
-      "ru": "Офисные сети",
-      "uz": "Ofis tarmoqlari",
-      "en": "Office networks"
+      "ru": "Передача данных в 1С",
+      "uz": "Ma’lumotlarni 1C tizimiga uzatish",
+      "en": "Timesheet data for 1C"
     },
     "summary": {
-      "ru": "Проверка сети, настройка Wi-Fi, VPN и доступа к внутренним ресурсам.",
-      "uz": "Tarmoqni tekshirish, Wi-Fi, VPN va ichki resurslarga kirishni sozlash.",
-      "en": "Check connectivity and configure Wi-Fi, VPN and access to internal services."
-    },
-    "image": "assets/img/cases/task_network.webp"
-  },
-  {
-    "title": {
-      "ru": "Телефония",
-      "uz": "Telefoniya",
-      "en": "Telephony"
-    },
-    "summary": {
-      "ru": "Внутренние номера, входящие звонки, очереди и связь между кабинетами или филиалами.",
-      "uz": "Ichki raqamlar, kiruvchi qo‘ng‘iroqlar va ofis hamda filiallar orasida aloqa.",
-      "en": "Extensions, inbound call queues and communication between teams or sites."
-    },
-    "image": "assets/img/cases/task_voip.jpg"
-  },
-  {
-    "title": {
-      "ru": "Контроль входа",
-      "uz": "Kirish nazorati",
-      "en": "Access control"
-    },
-    "summary": {
-      "ru": "Настройка турникетов, распознавания и правил доступа сотрудников с учётом требований объекта.",
-      "uz": "Turniket, xodimlarni aniqlash va kirish huquqlarini obyekt talabiga mos sozlash.",
-      "en": "Configure turnstiles, identification and staff entry rules for the site."
-    },
-    "image": "assets/img/cases/task_access.webp"
+      "ru": "После проверки табеля бухгалтерия получает данные об отработанных часах через REST API.",
+      "uz": "Tabel tekshirilgach, buxgalteriya ishlangan soatlar haqidagi ma’lumotlarni REST API orqali oladi.",
+      "en": "Once the timesheet has been checked, the accounting team receives the hours worked via the REST API."
+    }
   }
 ]

@@ -2,9 +2,10 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>{{PAGE_TITLE}} | BITSTREAM</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="{{META_DESCRIPTION}}">
 <link rel="canonical" href="{{CANONICAL_URL}}">
 <link rel="stylesheet" href="../assets/css/style.css">
 <style>
@@ -14,6 +15,7 @@
 .article-lead{font-size:18px;line-height:1.7;color:var(--ink)}
 .article-box h2{margin-bottom:10px}.article-box ul{padding-left:20px;margin:0}.article-box li{margin:8px 0}
 .quick-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.muted{color:var(--muted)}
+.article-legal{padding:18px 0 32px;text-align:center;color:var(--muted);font-size:14px}
 @media(max-width:720px){.article-hero,.article-box{padding:18px}.article-lead{font-size:16px}}
 </style>
 </head>
@@ -27,8 +29,8 @@
 <h1>{{H1_TITLE}}</h1>
 <p class="article-lead">{{LEAD_PARAGRAPH}}</p>
 <div class="quick-cta">
-<a class="btn btn-primary" href="../contacts.html">Bog‘lanish</a>
-<a class="btn" href="../services.html">Xizmatlar</a>
+<a class="btn btn-primary" href="https://bit-stream.uz/uz/contacts.html" target="_blank" rel="noopener noreferrer">Bog‘lanish</a>
+<a class="btn" href="https://mkadr.uz/" target="_blank" rel="noopener noreferrer">mkadr.uz</a>
 </div>
 </section>
 
@@ -67,17 +69,17 @@
 <h2>Xulosa</h2>
 <p>{{CONCLUSION}}</p>
 <div class="quick-cta">
-<a class="btn btn-primary" href="../contacts.html">So‘rov yuborish</a>
+<a class="btn btn-primary" href="https://bit-stream.uz/uz/contacts.html" target="_blank" rel="noopener noreferrer">Taqdimot so‘rash</a>
 </div>
 </section>
 
 </div>
 </main>
-<!-- include your existing footer here -->
+<footer class="article-legal">© 2026 BITSTREAM<br>«BITSTREAM» MChJ · STIR 312943133 · Toshkent, O‘zbekiston</footer>
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
- "@type":"Service",
+ "@type":"SoftwareApplication",
  "name":"{{H1_TITLE}}",
  "provider":{"@type":"Organization","name":"BITSTREAM","url":"https://bit-stream.uz"},
  "url":"{{CANONICAL_URL}}"

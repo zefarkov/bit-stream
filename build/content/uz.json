@@ -3,246 +3,142 @@
   "langName": "UZ",
   "meta": {
     "home": {
-      "title": "BITSTREAM — serverlar, tarmoqlar va IT-yordam",
-      "description": "Server, Wi-Fi, kamera va telefoniyani sozlaymiz, texnik yordam ko‘rsatamiz. Toshkentda va masofadan."
-    },
-    "services": {
-      "title": "Biznes uchun IT-xizmatlar — BITSTREAM",
-      "description": "Serverlar, tarmoqlar, Wi-Fi, zaxira nusxalar, kameralar va telefoniya."
+      "title": "BITSTREAM — mkadr platformasini ishlab chiquvchi kompaniya",
+      "description": "BITSTREAM ish vaqtini hisobga olish, smenalarni rejalashtirish va ma’lumotlarni 1C tizimiga uzatish uchun mkadr bulutli platformasini ishlab chiqadi."
     },
     "projects": {
-      "title": "IT-vazifalarga misollar — BITSTREAM",
-      "description": "Serverlar, tarmoqlar, kameralar, telefoniya va zaxira nusxalar bo‘yicha vazifalar."
+      "title": "mkadr — ish vaqti hisobi va smena jadvali | BITSTREAM",
+      "description": "Smenalarni rejalashtiring, davomatni jadval bilan solishtiring va tabel ma’lumotlarini 1C tizimiga uzating. Obuna narxi faol xodimlar soniga bog‘liq."
     },
-    "contacts": {
-      "title": "BITSTREAM bilan bog‘lanish",
-      "description": "Telegram, telefon yoki email orqali bog‘laning. Qanday yordam kerakligini yozing."
+    "services": {
+      "title": "Dasturiy ta’minot ishlab chiqish va qo‘llab-quvvatlash | BITSTREAM",
+      "description": "SaaS mahsulotlarini chiqarish, veb va mobil ilovalar yaratish, REST API orqali 1C bilan integratsiya va mkadr foydalanuvchilariga yordam."
     },
     "about": {
-      "title": "BITSTREAM haqida",
-      "description": "Biznes uchun serverlar, tarmoqlar va boshqa IT-tizimlarni sozlaymiz."
+      "title": "BITSTREAM haqida — Toshkent, O‘zbekiston",
+      "description": "«BITSTREAM» MChJ biznes uchun mkadr bulutli HRM/WFM platformasini ishlab chiqadi, nashr etadi va qo‘llab-quvvatlaydi."
+    },
+    "contacts": {
+      "title": "BITSTREAM bilan bog‘lanish va mkadr taqdimoti",
+      "description": "mkadr taqdimoti, obuna shartlari yoki 1C bilan integratsiya bo‘yicha Toshkentdagi BITSTREAM jamoasi bilan bog‘laning."
+    },
+    "links": {
+      "title": "BITSTREAM va mkadr — rasmiy havolalar",
+      "description": "mkadr sayti, BITSTREAM aloqa ma’lumotlari va rasmiy sahifalari."
+    },
+    "rahmat": {
+      "title": "mkadr jamoasi bilan bog‘lanish | BITSTREAM",
+      "description": "mkadr taqdimoti vaqtini kelishish uchun BITSTREAM jamoasiga yozing."
+    },
+    "notFound": {
+      "title": "Sahifa topilmadi | BITSTREAM",
+      "description": "Manzilni tekshiring yoki BITSTREAM bosh sahifasiga qayting."
     }
   },
+  "navLabels": [
+    "Xizmatlar",
+    "Kompaniya haqida",
+    "Aloqa"
+  ],
   "nav": [
+    {
+      "href": "projects.html",
+      "label": "mkadr"
+    },
     {
       "href": "services.html",
       "label": "Xizmatlar"
     },
     {
-      "href": "projects.html",
-      "label": "Vazifalar"
+      "href": "about.html",
+      "label": "Kompaniya haqida"
     },
     {
       "href": "contacts.html",
       "label": "Aloqa"
     }
   ],
-  "headerCta": "Vazifani muhokama qilish",
+  "headerCta": "Taqdimot so‘rash",
   "home": {
     "hero": {
-      "eyebrow": "IT integrator · Toshkent",
-      "title": "IT-ingiz ishonchli ishlaydi.",
-      "lead": "Serverlar, tarmoqlar, videokuzatuv, telefoniya — loyihalaymiz, joriy qilamiz, qo‘llab-quvvatlaymiz.",
-      "primary": "Telegramda yozish",
-      "secondary": "Xizmatlarni ko‘rish",
-      "points": [
-        "Butun IT uchun bitta jamoa",
-        "Narx va muddat — ishlardan oldin",
-        "Ishga tushirgandan keyin ham aloqadamiz"
-      ]
-    },
-    "services": {
-      "title": "Nima qilamiz",
-      "lead": "Bitta kompyuterdan tortib server xonasigacha.",
-      "linkLabel": "Barcha xizmatlar"
-    },
-    "process": {
-      "title": "Qanday ishlaymiz",
-      "lead": "",
-      "steps": [
-        {
-          "title": "Vazifani aniqlaymiz",
-          "text": "Nima bor va nima ishlashi kerakligini ko‘ramiz."
-        },
-        {
-          "title": "Yechim taklif qilamiz",
-          "text": "Variantlar, narx va muddat — oldindan."
-        },
-        {
-          "title": "Joriy qilamiz",
-          "text": "Sozlaymiz va haqiqiy yuklamada tekshiramiz."
-        },
-        {
-          "title": "Qo‘llab-quvvatlaymiz",
-          "text": "Aloqada qolamiz, tizim nazoratda."
-        }
-      ]
-    },
-    "cases": {
-      "title": "Odatiy vazifalar",
-      "lead": "Har kuni qiladigan ishlarimiz — haqiqiy uskunalar bilan.",
-      "linkLabel": "Barcha loyihalar"
-    },
-    "cta": {
-      "title": "Vazifa bormi?",
-      "text": "Nima kerakligini yozing. Reja va muddat taklif qilamiz.",
-      "button": "Muammoni yozish"
+      "eyebrow": "BITSTREAM · Toshkent",
+      "title": "Biznes uchun dasturiy ta’minot ishlab chiqamiz va nashr etamiz",
+      "lead": "Asosiy mahsulotimiz mkadr korxonalarga smenalarni rejalashtirish, ish vaqtini hisobga olish va ma’lumotlarni 1C tizimiga uzatishda yordam beradi.",
+      "primary": "mkadr.uz saytiga o‘tish",
+      "secondary": "mkadr qanday ishlaydi?"
     },
     "quickFacts": [
       {
-        "title": "O‘rganamiz",
-        "text": "Nima bor va nima ishlashi kerak."
+        "title": "Rahbar uchun",
+        "text": "Smenalarni taqsimlang va kim ishga chiqqanini ko‘ring."
       },
       {
-        "title": "Reja taklif qilamiz",
-        "text": "Yechim, narx va muddat oldindan."
+        "title": "Xodim uchun",
+        "text": "Smena boshlangan va tugagan vaqtni ilovada belgilang."
       },
       {
-        "title": "Qilamiz va tekshiramiz",
-        "text": "Ishlaydi — topshiramiz va hujjatlaymiz."
+        "title": "Kadrlar bo‘limi va buxgalteriya uchun",
+        "text": "Tabelni ish jadvali bilan solishtiring va ma’lumotlarni 1C tizimiga uzating."
       }
     ],
-    "partners": {
-      "title": "Kimlar bilan ishlaymiz"
+    "services": {
+      "title": "Faoliyat yo‘nalishlari",
+      "lead": "mkadr platformasini qanday rivojlantiramiz va qo‘llab-quvvatlaymiz?"
     }
+  },
+  "product": {
+    "title": "mkadr — ish vaqti hisobi va smena jadvali",
+    "lead": "mkadr — korxonalar uchun bulutli HRM/WFM platformasi. Rahbar smenalarni rejalashtiradi, xodimlar ishga kelgan va ketgan vaqtini qayd etadi, kadrlar bo‘limi esa tabelni tekshiradi.",
+    "license": "Obuna asosida korxonaga mkadr platformasidan foydalanish uchun nomutlaq huquq beriladi. Obuna narxi faol xodimlar soniga bog‘liq."
   },
   "servicesPage": {
-    "title": "Xizmatlar",
-    "lead": "Bir martalik yordam ham, doimiy IT-xizmat ham ko‘rsatamiz.",
-    "items": [
-      {
-        "title": "Xodimlarga IT-yordam",
-        "text": "Kompyuter, dastur yoki kirish bilan muammo bo‘lsa, yordam beramiz.",
-        "bullets": [
-          "Xodimlarga texnik yordam",
-          "Kompyuter va dasturlarni sozlash",
-          "Kelishuv asosida qo‘llab-quvvatlash"
-        ]
-      },
-      {
-        "title": "Serverlar va umumiy fayllar",
-        "text": "Server, umumiy papkalar va xodimlar uchun kirishni sozlaymiz.",
-        "bullets": [
-          "Windows va Linux",
-          "Foydalanuvchilar va ruxsatlar",
-          "Umumiy papkalar va ichki xizmatlar"
-        ]
-      },
-      {
-        "title": "Tarmoq va Wi-Fi",
-        "text": "Internetdagi uzilishlarni tekshirib, ofis tarmog‘ini sozlaymiz.",
-        "bullets": [
-          "Router, kommutator va Wi-Fi",
-          "Xodimlar va filiallar uchun VPN",
-          "Mehmon tarmog‘i va kirish himoyasi"
-        ]
-      },
-      {
-        "title": "Virtual serverlar",
-        "text": "Bir serverda bir nechta tizimni ishga tushirib, yuklamani kuzatamiz.",
-        "bullets": [
-          "Proxmox yoki VMware",
-          "Server resurslarini sozlash",
-          "Nosozlik haqida bildirishnomalar"
-        ]
-      },
-      {
-        "title": "Zaxira nusxa va tiklash",
-        "text": "Muhim ma’lumotlarni saqlab, tiklash mumkinligini tekshiramiz.",
-        "bullets": [
-          "Nimani va qachon nusxalash",
-          "Nusxalarni qayerda saqlash",
-          "Tiklashni tekshirish"
-        ]
-      },
-      {
-        "title": "Kamera va kirish nazorati",
-        "text": "Kamera, turniket va kirish tizimlarini o‘rnatib, sozlaymiz.",
-        "bullets": [
-          "IP-kamera va yozib olish",
-          "Turniket va xodimlar kirishi",
-          "Tizimni tekshirish"
-        ]
-      },
-      {
-        "title": "Ofis telefoniyasi",
-        "text": "Ichki raqamlar va kiruvchi qo‘ng‘iroqlarni sozlaymiz.",
-        "bullets": [
-          "IP-telefoniya va FreePBX",
-          "Yo‘naltirish va navbatlar",
-          "Kerak bo‘lsa, qo‘ng‘iroqlarni yozish"
-        ]
-      }
-    ],
-    "cta": {
-      "title": "Muammo nimadaligini bilmaysizmi?",
-      "text": "Boricha yozing, birga aniqlaymiz.",
-      "button": "Telegramda yozish"
-    },
-    "topicsLink": {
-      "title": "Ko‘p uchraydigan IT-muammolar",
-      "text": "Sozlash va nosozliklar haqida qisqa ma’lumotlar.",
-      "button": "Mavzularni ko‘rish"
-    }
+    "title": "Faoliyat yo‘nalishlari",
+    "lead": "Jamoamiz mkadr platformasini nashr etadi, veb va mobil ilovalarni ishlab chiqadi, 1C bilan ma’lumot almashishni sozlaydi va foydalanuvchilarga yordam beradi."
   },
-  "projectsPage": {
-    "title": "Vazifalarga misollar",
-    "lead": "Nimalarni qila olishimiz haqida misollar. Bular mijozlar tarixi emas.",
-    "cta": {
-      "title": "Sizda ham shunday vazifa bormi?",
-      "text": "Nima kerakligini yozing.",
-      "button": "Bog‘lanish"
-    }
+  "aboutPage": {
+    "title": "BITSTREAM haqida",
+    "lead": "«BITSTREAM» MChJ — Toshkentda faoliyat yurituvchi kompaniya. Biz dasturiy ta’minot ishlab chiqamiz va nashr etamiz.",
+    "blocks": [
+      {
+        "title": "Mahsulotimiz",
+        "text": "BITSTREAM asoschilari korxonalar rejalashtirilgan smenalar va amalda ishlangan soatlarni bir joyda ko‘rishi uchun mkadr platformasini yaratgan."
+      },
+      {
+        "title": "Qanday ishlaymiz",
+        "text": "Platformani rivojlantiramiz, yangilanishlar chiqaramiz va mijozlarga ish vaqti hisobini hamda 1C bilan ma’lumot almashishni yo‘lga qo‘yishda yordam beramiz."
+      }
+    ]
   },
   "contactsPage": {
-    "title": "Aloqa",
-    "lead": "Telegramda yozing, qo‘ng‘iroq qiling yoki email yuboring.",
+    "title": "Biz bilan bog‘laning",
+    "lead": "mkadr taqdimoti, obuna shartlari yoki 1C bilan integratsiya bo‘yicha bizga murojaat qiling.",
+    "promise": "Taqdimot uchun xodimlar sonini yozing va smenalar qanday tashkil etilganini aytib bering.",
     "blocks": {
       "telegram": "Telegram",
       "email": "Email",
       "phone": "Telefon",
       "instagram": "Instagram",
       "address": "Ofis"
-    },
-    "promise": "Shoshilinch bo‘lsa, xabarda ayting. Javob vaqtini aniqlashtiramiz."
+    }
   },
-  "aboutPage": {
-    "title": "Biz haqimizda",
-    "lead": "BITSTREAM kompaniyalar uchun kompyuter, tarmoq va serverlarni sozlaydi hamda qo‘llab-quvvatlaydi.",
-    "blocks": [
-      {
-        "title": "Avval tekshiramiz",
-        "text": "Uskunani almashtirishdan oldin muammo sababini aniqlaymiz."
-      },
-      {
-        "title": "Oddiy tilda tushuntiramiz",
-        "text": "Nima qilamiz va nima uchunligini aytamiz. Kerakli kirish ma’lumotlarini topshiramiz."
-      },
-      {
-        "title": "Masofadan yoki joyida",
-        "text": "Ba’zi ishlarni masofadan qilamiz, kerak bo‘lsa boramiz."
-      }
-    ]
+  "cta": {
+    "title": "mkadr qanday ishlashini ko‘rmoqchimisiz?",
+    "text": "Ish tartibingiz haqida yozing. Smena jadvalini tuzish va tabelni tekshirishni ko‘rsatamiz.",
+    "button": "Telegram orqali yozish"
   },
   "footer": {
-    "tagline": "Biznes uchun serverlar, tarmoqlar va IT-yordam.",
+    "tagline": "mkadr bulutli platformasini ishlab chiqamiz va nashr etamiz.",
     "servicesTitle": "Xizmatlar",
-    "services": [
-      "Xodimlarga IT-yordam",
-      "Serverlar",
-      "Tarmoq va Wi-Fi",
-      "Zaxira nusxalar"
-    ],
     "contactTitle": "Aloqa",
     "linksTitle": "Kompaniya",
     "links": [
       {
-        "href": "projects.html",
-        "label": "Vazifalar"
+        "href": "https://mkadr.uz/",
+        "label": "mkadr"
       },
       {
         "href": "about.html",
-        "label": "Biz haqimizda"
+        "label": "Kompaniya haqida"
       },
       {
         "href": "contacts.html",
@@ -250,17 +146,6 @@
       }
     ],
     "copyright": "© 2026 BITSTREAM"
-  },
-  "landing": {
-    "relatedTitle": "O‘xshash xizmatlar",
-    "ctaTitle": "Yordam kerakmi?",
-    "ctaText": "Nima ishlamayotganini yoki nima kerakligini yozing.",
-    "ctaButton": "Bizga yozing",
-    "backToServices": "Barcha mavzular",
-    "labels": {
-      "breadcrumbHome": "Bosh sahifa",
-      "breadcrumbServices": "Mavzular"
-    }
   },
   "misc": {
     "chooseLanguage": "Tilni tanlang",

@@ -1,1 +1,48 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>404 | BITSTREAM</title><link rel="icon" href="/assets/icons/favicon.ico"><link rel="stylesheet" href="/assets/css/site.css"></head><body><header class="site-header"><div class="container header-wrap"><a class="brand" href="/en/index.html"><img alt="BITSTREAM" height="32" src="/assets/img/brand/logo-bitstream.png"></a></div></header><main><section class="page-hero"><div class="container"><p class="eyebrow">404</p><h1 id="error-title">Page not found</h1><p id="error-text">Check the address or return to the homepage.</p><p style="margin-top:25px"><a class="btn btn-primary" id="error-home" href="/en/index.html">Go to homepage</a></p></div></section></main><script>const copy={"en":{"title":"Page not found","text":"Check the address or return to the homepage.","button":"Go to homepage"},"ru":{"title":"Страница не найдена","text":"Проверьте адрес или вернитесь на главную.","button":"На главную"},"uz":{"title":"Sahifa topilmadi","text":"Manzilni tekshiring yoki bosh sahifaga qayting.","button":"Bosh sahifa"}};const candidate=location.pathname.split('/')[1]||navigator.language.slice(0,2);const lang=copy[candidate]?candidate:(copy[navigator.language.slice(0,2)]?navigator.language.slice(0,2):'en');document.documentElement.lang=lang;document.getElementById('error-title').textContent=copy[lang].title;document.getElementById('error-text').textContent=copy[lang].text;document.getElementById('error-home').textContent=copy[lang].button;document.getElementById('error-home').href='/'+lang+'/index.html';</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<title>Page not found | BITSTREAM</title>
+<meta id="error-meta-description" name="description" content="Check the address or return to the BITSTREAM homepage.">
+<link rel="icon" href="/assets/icons/favicon.ico">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-wrap"><a class="brand" href="/en/index.html"><img alt="BITSTREAM" height="32" src="/assets/img/brand/logo-bitstream.png"></a></div>
+</header>
+<main>
+  <section class="page-hero error-hero">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1 id="error-title">Page not found</h1>
+      <p id="error-text">Check the address or return to the homepage.</p>
+      <p class="actions"><a class="btn btn-primary" id="error-home" href="/en/index.html">Go to homepage</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span id="error-copyright">© 2026 BITSTREAM</span>
+    <div id="error-legal"><div class="footer-legal"><span>BITSTREAM LLC</span> · <span class="tax-id">TIN (STIR) 312943133</span> · <span>Tashkent, Uzbekistan</span></div></div>
+  </div>
+</footer>
+<script>
+const copy={"en":{"title":"Page not found","text":"Check the address or return to the homepage.","button":"Go to homepage","metaTitle":"Page not found | BITSTREAM","metaDescription":"Check the address or return to the BITSTREAM homepage.","copyright":"© 2026 BITSTREAM","legal":"BITSTREAM LLC · TIN (STIR) 312943133 · Tashkent, Uzbekistan","legalHtml":"<div class=\"footer-legal\"><span>BITSTREAM LLC</span> · <span class=\"tax-id\">TIN (STIR) 312943133</span> · <span>Tashkent, Uzbekistan</span></div>"},"ru":{"title":"Страница не найдена","text":"Проверьте адрес или вернитесь на главную.","button":"На главную","metaTitle":"Страница не найдена | BITSTREAM","metaDescription":"Проверьте адрес или перейдите на главную страницу BITSTREAM.","copyright":"© 2026 BITSTREAM","legal":"ООО «BITSTREAM» · ИНН (STIR) 312943133 · Ташкент, Узбекистан","legalHtml":"<div class=\"footer-legal\"><span>ООО «BITSTREAM»</span> · <span class=\"tax-id\">ИНН (STIR) 312943133</span> · <span>Ташкент, Узбекистан</span></div>"},"uz":{"title":"Sahifa topilmadi","text":"Manzilni tekshiring yoki bosh sahifaga qayting.","button":"Bosh sahifa","metaTitle":"Sahifa topilmadi | BITSTREAM","metaDescription":"Manzilni tekshiring yoki BITSTREAM bosh sahifasiga qayting.","copyright":"© 2026 BITSTREAM","legal":"«BITSTREAM» MChJ · STIR 312943133 · Toshkent, O‘zbekiston","legalHtml":"<div class=\"footer-legal\"><span>«BITSTREAM» MChJ</span> · <span class=\"tax-id\">STIR 312943133</span> · <span>Toshkent, O‘zbekiston</span></div>"}};
+const first=location.pathname.split('/').filter(Boolean)[0]||'';
+const browser=(navigator.language||'en').slice(0,2);
+const lang=copy[first]?first:(copy[browser]?browser:'en');
+document.documentElement.lang=lang;
+document.title=copy[lang].metaTitle;
+document.getElementById('error-meta-description').setAttribute('content',copy[lang].metaDescription);
+document.getElementById('error-title').textContent=copy[lang].title;
+document.getElementById('error-text').textContent=copy[lang].text;
+document.getElementById('error-home').textContent=copy[lang].button;
+document.getElementById('error-home').href='/'+lang+'/index.html';
+document.getElementById('error-copyright').textContent=copy[lang].copyright;
+document.getElementById('error-legal').innerHTML=copy[lang].legalHtml;
+</script>
+</body>
+</html>
