@@ -71,6 +71,7 @@ for (const lang of LANGS) {
 
 function rootRedirect() {
   const meta = content.en.meta.home;
+  const rootDescription = "BITSTREAM LLC in Tashkent develops and publishes mkadr, its flagship B2B SaaS platform for time tracking, shift planning and 1C integration.";
   const links = LANGS.map((lang) => `<a href="${lang}/index.html" lang="${lang}">${lang.toUpperCase()}</a>`).join("\n    ");
   return `<!DOCTYPE html>
 <html lang="en">
@@ -78,7 +79,7 @@ function rootRedirect() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(meta.title)}</title>
-<meta name="description" content="${esc(meta.description)}">
+<meta name="description" content="${esc(rootDescription)}">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${SITE.domain}/">
 <meta http-equiv="refresh" content="0; url=en/index.html">
@@ -88,13 +89,13 @@ function rootRedirect() {
 <link rel="alternate" hreflang="x-default" href="${SITE.domain}/en/index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(meta.title)}">
-<meta property="og:description" content="${esc(meta.description)}">
+<meta property="og:description" content="${esc(rootDescription)}">
 <meta property="og:url" content="${SITE.domain}/">
 <meta property="og:site_name" content="BITSTREAM">
 <meta property="og:image" content="${SITE.domain}/assets/img/brand/logo-bitstream.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(meta.title)}">
-<meta name="twitter:description" content="${esc(meta.description)}">
+<meta name="twitter:description" content="${esc(rootDescription)}">
 <meta name="twitter:image" content="${SITE.domain}/assets/img/brand/logo-bitstream.png">
 <link rel="icon" href="assets/icons/favicon.ico">
 <style>
@@ -106,7 +107,9 @@ body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;ba
 <main class="redirect-shell">
   <img src="assets/img/brand/logo-bitstream.png" alt="BITSTREAM">
   <h1>BITSTREAM</h1>
-  <p>${esc(meta.description)}</p>
+  <noscript>
+    <p><strong>BITSTREAM LLC</strong> (TIN (STIR) 312943133) is a software developer and publisher based in Tashkent, Uzbekistan. Its flagship product, <a href="${SITE.productUrl}">mkadr</a>, is a B2B SaaS platform for time tracking, shift scheduling and 1C integration.</p>
+  </noscript>
   <nav class="redirect-links" aria-label="Language selection">
     ${links}
   </nav>
