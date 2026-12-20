@@ -12,28 +12,79 @@ function slugify(text){
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z0-9]+/g,'-')
-    .replace(/^-+|-+$/g,'') || 'new-service-page';
+    .replace(/^-+|-+$/g,'') || 'mkadr';
 }
+
+const PRODUCT_URL = 'https://mkadr.uz/';
+const COMPANY_URL = 'https://bit-stream.uz';
+const TELEGRAM_URL = 'https://t.me/bitstreamuz';
+const EMAIL = 'info@bit-stream.uz';
+const PHONE_ONE = '+998 91 004 66 51';
+const PHONE_TWO = '+998 93 311 31 99';
+
+const LEGAL = {
+  uz: '«BITSTREAM» MChJ · STIR 312943133 · Toshkent, O‘zbekiston',
+  ru: 'ООО «BITSTREAM» · ИНН (STIR) 312943133 · Ташкент, Узбекистан',
+  en: 'BITSTREAM LLC · TIN (STIR) 312943133 · Tashkent, Uzbekistan'
+};
+
+const TAGLINE = {
+  uz: 'mkadr bulutli platformasini ishlab chiqamiz va nashr etamiz.',
+  ru: 'Разработчик и издатель облачной платформы mkadr.',
+  en: 'Developer and publisher of the mkadr cloud platform.'
+};
 
 function getPack(lang, type){
   const langPack = TEMPLATE_BANK[lang] || TEMPLATE_BANK.uz;
-  const typePack = langPack.byType[type] || langPack.byType.custom || TEMPLATE_BANK.en.byType.custom;
+  const typePack = langPack.byType[type] || langPack.byType.custom;
   return { labels: langPack.labels, common: langPack.common, typePack };
+}
+
+function canonicalFor(domain, slug){
+  const base = String(domain || PRODUCT_URL).trim().replace(/\/+$/,'') || 'https://mkadr.uz';
+  return slug === 'mkadr' ? `${base}/` : `${base}/${slug}.html`;
+}
+
+function footerHtml(lang, labels){
+  const contactsUrl = `${COMPANY_URL}/${lang}/contacts.html`;
+  const servicesUrl = `${COMPANY_URL}/${lang}/services.html`;
+  return `<footer class="site-footer">
+<div class="container footer-grid">
+<div>
+<h3>BITSTREAM</h3>
+<p>${esc(TAGLINE[lang] || TAGLINE.en)}</p>
+</div>
+<div>
+<h4>mkadr</h4>
+<a href="${PRODUCT_URL}" target="_blank" rel="noopener noreferrer">mkadr.uz</a>
+<a href="${servicesUrl}" target="_blank" rel="noopener noreferrer">${esc(labels.services)}</a>
+</div>
+<div>
+<h4>${esc(labels.contact)}</h4>
+<a href="mailto:${EMAIL}">${EMAIL}</a>
+<a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a href="tel:+998910046651">${PHONE_ONE}</a>
+<a href="tel:+998933113199">${PHONE_TWO}</a>
+<a href="${contactsUrl}" target="_blank" rel="noopener noreferrer">${esc(labels.contact)}</a>
+</div>
+</div>
+<div class="container footer-bottom"><span>© 2026 BITSTREAM</span><br>${esc(LEGAL[lang] || LEGAL.en)}</div>
+</footer>`;
 }
 
 function buildPage(){
   const lang = document.getElementById('lang').value;
   const type = document.getElementById('serviceType').value;
-  const topic = document.getElementById('topic').value.trim() || 'New service page';
+  const topic = document.getElementById('topic').value.trim() || 'mkadr';
   const city = document.getElementById('city').value.trim() || 'Tashkent';
   const extra = document.getElementById('extra').value.trim();
   const company = document.getElementById('company').value.trim() || 'BITSTREAM';
-  const domain = document.getElementById('domain').value.trim() || 'https://bit-stream.uz/services/';
-  const cta = document.getElementById('cta').value.trim() || (lang === 'uz' ? 'Bog‘lanish' : 'Связаться');
-  const contact = document.getElementById('contact').value.trim() || '+998 90 000 00 00';
+  const domain = document.getElementById('domain').value.trim() || PRODUCT_URL;
+  const cta = document.getElementById('cta').value.trim() || 'Taqdimot so‘rash';
+  const contact = document.getElementById('contact').value.trim() || `${PHONE_ONE} · ${PHONE_TWO} · @bitstreamuz · ${EMAIL}`;
   const slugInput = document.getElementById('slug');
   if(!slugInput.value.trim()) slugInput.value = slugify(topic);
-  const slug = slugInput.value.trim() || slugify(topic);
+  const slug = slugify(slugInput.value.trim() || topic);
 
   const { labels, common, typePack } = getPack(lang, type);
   const lead = typePack.lead(topic, city, extra);
@@ -41,28 +92,40 @@ function buildPage(){
   const solution = typePack.solution(topic);
   const [step1, step2, step3] = common.processSteps;
   const conclusion = lang === 'uz'
-    ? `${topic} bo‘yicha maqsad bitta: tizim ishlasin, odamlar qiynalmasin va biznes o‘z ishiga chalg‘imasdan davom etsin.`
+    ? `${topic} smena jadvali, davomat va tabel jarayonini bitta tushunarli platformada yuritishga yordam beradi.`
     : lang === 'ru'
-    ? `${topic} нужен не ради красивой технологии, а ради нормальной, спокойной и управляемой работы бизнеса.`
-    : `${topic} should support calm, reliable, and manageable business operations.`;
+    ? `${topic} помогает вести график смен, отметки и табель в одной понятной платформе.`
+    : `${topic} helps teams manage shift schedules, attendance entries and timesheets in one clear platform.`;
 
   const metaTitle = `${topic} | ${company}`;
   const metaDescription = lang === 'uz'
-    ? `${topic}. ${company} tomonidan biznes uchun amaliy va ishonchli IT yechim.`
+    ? `${topic} — smenalarni rejalashtirish, ish vaqti hisobi va tabel ma’lumotlarini 1C tizimiga uzatish uchun bulutli platforma.`
     : lang === 'ru'
-    ? `${topic}. Практичное и надёжное IT-решение для бизнеса от ${company}.`
-    : `${topic}. Practical and reliable IT solution for business from ${company}.`;
-  const canonical = `${domain.replace(/\/?$/,'/')}${slug}.html`;
+    ? `${topic} — облачная платформа для планирования смен, учёта рабочего времени и передачи данных табеля в 1С.`
+    : `${topic} is a cloud platform for shift planning, time tracking and timesheet transfer to 1C.`;
+  const canonical = canonicalFor(domain, slug);
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: topic,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    provider: { '@type': 'Organization', name: company, url: COMPANY_URL },
+    url: canonical,
+    description: metaDescription
+  }, null, 2).replace(/</g, '\\u003c');
+  const footer = footerHtml(lang, labels);
 
   const pageHtml = `<!DOCTYPE html>
 <html lang="${esc(lang)}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>${esc(metaTitle)}</title>
 <meta name="description" content="${esc(metaDescription)}">
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="${COMPANY_URL}/assets/css/style.css">
 <style>
 .article-wrap{max-width:980px;margin:0 auto;padding:24px 0 48px}
 .article-hero,.article-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
@@ -75,7 +138,6 @@ function buildPage(){
 </style>
 </head>
 <body data-lang="${esc(lang)}">
-<!-- existing site header -->
 <main class="section">
 <div class="container article-wrap">
 
@@ -84,8 +146,8 @@ function buildPage(){
 <h1>${esc(topic)}</h1>
 <p class="article-lead">${esc(lead)}</p>
 <div class="quick-cta">
-<a class="btn btn-primary" href="../contacts.html">${esc(cta)}</a>
-<a class="btn" href="../services.html">${esc(labels.services)}</a>
+<a class="btn btn-primary" href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">${esc(cta)}</a>
+<a class="btn" href="${PRODUCT_URL}" target="_blank" rel="noopener noreferrer">mkadr.uz</a>
 </div>
 </section>
 
@@ -134,24 +196,14 @@ function buildPage(){
 <p>${esc(conclusion)}</p>
 <div class="contact-note">${esc(contact)}</div>
 <div class="quick-cta">
-<a class="btn btn-primary" href="../contacts.html">${esc(labels.request)}</a>
+<a class="btn btn-primary" href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">${esc(labels.request)}</a>
 </div>
 </section>
 
 </div>
 </main>
-<!-- existing site footer -->
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"Service",
-  "name":"${esc(topic)}",
-  "provider":{"@type":"Organization","name":"${esc(company)}","url":"https://bit-stream.uz"},
-  "url":"${esc(canonical)}",
-  "areaServed":"Uzbekistan",
-  "description":"${esc(metaDescription)}"
-}
-</script>
+${footer}
+<script type="application/ld+json">${schema}</script>
 </body>
 </html>`;
 
@@ -162,8 +214,8 @@ function buildPage(){
     <h1>${esc(topic)}</h1>
     <p class="article-lead">${esc(lead)}</p>
     <div class="quick-cta">
-      <a class="btn btn-primary" href="#">${esc(cta)}</a>
-      <a class="btn" href="#">${esc(labels.services)}</a>
+      <span class="btn btn-primary">${esc(cta)}</span>
+      <span class="btn">mkadr.uz</span>
     </div>
   </section>
 
@@ -236,7 +288,7 @@ async function copyHtml(){
 
 function downloadHtml(){
   if(!window.generatedHtml) render();
-  const slug = (document.getElementById('slug').value.trim() || 'new-service-page') + '.html';
+  const slug = slugify(document.getElementById('slug').value.trim() || 'mkadr') + '.html';
   const blob = new Blob([window.generatedHtml || ''], {type:'text/html;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

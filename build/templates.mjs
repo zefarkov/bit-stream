@@ -1,16 +1,25 @@
 // BITSTREAM site — build-time templates. Pure functions, no dependencies.
-const SITE = {
-  name: "BITSTREAM",
-  domain: "https://bit-stream.uz",
-  email: "info@bit-stream.uz",
-  phone: "+998 91 004 66 51",
-  phone2: "+998 93 311 31 99",
-  phoneHref: "+998910046651",
-  phone2Href: "+998933113199",
-  telegram: "https://t.me/bitstreamuz",
-  instagram: "https://instagram.com/bitstreamuz",
-  ga: "G-HYNRQTZC4R",
-  ym: "108738410",
+import { readFileSync } from "node:fs";
+
+const company = JSON.parse(readFileSync(new URL("../assets/data/site.json", import.meta.url), "utf8")).company;
+const domainHost = company.domain.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+
+export const SITE = {
+  name: company.name,
+  legalName: company.full_name,
+  legalNames: company.legalNames,
+  taxId: company.taxId,
+  oked: company.oked,
+  domain: `https://${domainHost}`,
+  productUrl: company.productUrl,
+  email: company.email,
+  phone: company.phone,
+  phone2: company.phone2,
+  telegram: company.telegram,
+  instagram: company.instagram,
+  address: company.address,
+  ga: company.analytics.ga,
+  ym: company.analytics.ym,
 };
 
 export const LANGS = ["en", "ru", "uz"];
@@ -23,6 +32,9 @@ const esc = (s) =>
     .replace(/"/g, "&quot;");
 
 const tel = (v) => `tel:${v.replace(/[^+\d]/g, "")}`;
+const isExternal = (href) => /^https?:\/\//.test(href);
+const externalAttrs = (href) => (isExternal(href) ? ' target="_blank" rel="noopener noreferrer"' : "");
+const localizedHref = (prefix, lang, href) => (isExternal(href) ? href : `${prefix}${lang}/${href}`);
 
 function analytics() {
   return `
@@ -38,22 +50,20 @@ function orgSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE.name,
+    legalName: SITE.legalName,
+    taxID: SITE.taxId,
     url: SITE.domain,
     logo: `${SITE.domain}/assets/img/brand/logo-bitstream.png`,
     email: SITE.email,
-    telephone: SITE.phone2,
+    telephone: [SITE.phone, SITE.phone2],
     address: { "@type": "PostalAddress", addressLocality: "Tashkent", addressCountry: "UZ" },
     sameAs: [SITE.instagram, SITE.telegram],
   })}</script>`;
 }
 
-function head({ lang, meta, prefix, pagePath }) {
+function head({ lang, meta, prefix, pagePath, robots }) {
   const canonical = `${SITE.domain}/${lang}/${pagePath}`;
-  // Topic article slugs differ between RU and UZ, and there is no EN version.
-  // Never publish hreflang links to pages that do not exist.
-  const isTopic = pagePath.startsWith("services/");
-  const alternates = pagePath === "services/index.html" ? ["ru", "uz"] : isTopic ? [lang] : LANGS;
-  const alt = alternates.map(
+  const alt = LANGS.map(
     (l) => `<link rel="alternate" hreflang="${l}" href="${SITE.domain}/${l}/${pagePath}">`,
   ).join("\n");
   return `<!DOCTYPE html>
@@ -66,14 +76,14 @@ function head({ lang, meta, prefix, pagePath }) {
 <meta name="theme-color" content="#0b2e59">
 <link rel="canonical" href="${canonical}">
 ${alt}
-${isTopic ? "" : `<link rel="alternate" hreflang="x-default" href="${SITE.domain}/en/${pagePath}">`}
+<link rel="alternate" hreflang="x-default" href="${SITE.domain}/en/${pagePath}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:site_name" content="BITSTREAM">
 <meta property="og:image" content="${SITE.domain}/assets/img/brand/logo-bitstream.png">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${esc(robots)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(meta.title)}">
 <meta name="twitter:description" content="${esc(meta.description)}">
@@ -88,11 +98,14 @@ ${analytics()}
 
 function header(c, lang, prefix, pagePath) {
   const nav = c.nav
-    .map((n) => `<a href="${prefix}${lang}/${n.href}">${esc(n.label)}</a>`)
+    .map((n) => {
+      const href = localizedHref(prefix, lang, n.href);
+      const current = n.href === pagePath;
+      return `<a href="${href}"${current ? ' aria-current="page" class="active"' : ""}>${esc(n.label)}</a>`;
+    })
     .join("\n      ");
   const langs = LANGS.map((l) => {
-    const target = pagePath.startsWith("services/") ? "services.html" : pagePath;
-    const href = `${prefix}${l}/${target}`;
+    const href = `${prefix}${l}/${pagePath}`;
     return `<a lang="${l}" aria-label="${l.toUpperCase()}" href="${href}" class="${l === lang ? "active" : ""}" ${l === lang ? 'aria-current="true"' : ""}>${l.toUpperCase()}</a>`;
   }).join("");
   return `<header class="site-header">
@@ -100,41 +113,66 @@ function header(c, lang, prefix, pagePath) {
     <a class="brand" href="${prefix}${lang}/index.html">
       <img src="${prefix}assets/img/brand/logo-bitstream.png" alt="BITSTREAM" height="34">
     </a>
-    <nav class="main-nav" aria-label="${esc(c.navLabel || 'Site navigation')}">
+    <nav class="main-nav" aria-label="${esc(c.navLabel || "Site navigation")}">
       ${nav}
     </nav>
     <div class="header-actions">
       <div class="lang-switch">${langs}</div>
-      <a class="btn btn-primary" href="${SITE.telegram}" target="_blank" rel="noopener">${esc(c.headerCta)}</a>
+      <a class="btn btn-primary" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">${esc(c.headerCta)}</a>
     </div>
   </div>
 </header>`;
 }
 
-function footer(c, lang, prefix) {
+export function legalParts(lang) {
+  const taxLabel = lang === "ru" ? "ИНН (STIR)" : lang === "uz" ? "STIR" : "TIN (STIR)";
+  const activityLabel = lang === "ru" ? "ОКЭД" : lang === "uz" ? "IFUT" : "OKED";
+  return [SITE.legalNames[lang] || SITE.legalNames.en, `${taxLabel} ${SITE.taxId}`, `${activityLabel} ${SITE.oked}`, SITE.address[lang] || SITE.address.en];
+}
+
+export function legalLine(lang) {
+  return legalParts(lang).join(" · ");
+}
+
+export function legalHtml(lang) {
+  const [name, tax, activity, address] = legalParts(lang);
+  return `<div class="footer-legal"><span>${esc(name)}</span> · <span class="tax-id">${esc(tax)}</span> · <span>${esc(activity)}</span> · <span>${esc(address)}</span></div>`;
+}
+
+function footer(c, lang, prefix, data) {
   const f = c.footer;
+  const serviceLinks = data.services
+    .map((s) => `<a href="${prefix}${lang}/services.html#${esc(s.id)}">${esc(s.title[lang])}</a>`)
+    .join("\n      ");
+  const pageLinks = f.links
+    .map((l) => `<a href="${localizedHref(prefix, lang, l.href)}"${externalAttrs(l.href)}>${esc(l.label)}</a>`)
+    .join("\n      ");
   return `<footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <h3>BITSTREAM</h3>
+      <h2>BITSTREAM</h2>
       <p>${esc(f.tagline)}</p>
     </div>
     <div>
-      <h4>${esc(f.servicesTitle)}</h4>
-      ${f.services.map((s) => `<a href="${prefix}${lang}/services.html">${esc(s)}</a>`).join("\n      ")}
+      <h3>${esc(f.servicesTitle)}</h3>
+      ${serviceLinks}
     </div>
     <div>
-      <h4>${esc(f.contactTitle)}</h4>
+      <h3>${esc(f.contactTitle)}</h3>
       <a href="mailto:${SITE.email}">${SITE.email}</a>
-      <a href="${SITE.telegram}" target="_blank" rel="noopener">Telegram</a>
+      <a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">Telegram</a>
       <a href="${tel(SITE.phone)}">${SITE.phone}</a>
+      <a href="${tel(SITE.phone2)}">${SITE.phone2}</a>
     </div>
     <div>
-      <h4>${esc(f.linksTitle)}</h4>
-      ${f.links.map((l) => `<a href="${prefix}${lang}/${l.href}">${esc(l.label)}</a>`).join("\n      ")}
+      <h3>${esc(f.linksTitle)}</h3>
+      ${pageLinks}
     </div>
   </div>
-  <div class="container footer-bottom">${esc(f.copyright)}</div>
+  <div class="container footer-bottom">
+    <span>${esc(f.copyright)}</span>
+    ${legalHtml(lang)}
+  </div>
 </footer>
 <noscript><div><img src="https://mc.yandex.ru/watch/${SITE.ym}" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <script defer src="/tracker.js"></script>
@@ -142,34 +180,41 @@ function footer(c, lang, prefix) {
 </html>`;
 }
 
-export function page({ c, lang, prefix, meta, pagePath, body, scripts = "" }) {
-  return `${head({ lang, meta, prefix, pagePath })}
+export function page({ c, lang, prefix, meta, pagePath, body, scripts = "", robots = "index,follow,max-image-preview:large", data }) {
+  return `${head({ lang, meta, prefix, pagePath, robots })}
 <body>
 ${header(c, lang, prefix, pagePath)}
 <main>
 ${body}
 </main>
 ${scripts}
-${footer(c, lang, prefix)}
+${footer(c, lang, prefix, data)}
 `;
 }
 
-/* ---------------- page bodies ---------------- */
+function caseIcon(index) {
+  const icons = [
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"></rect><path d="M8 19h32M16 6v8M32 6v8M16 26h6M26 26h6M16 33h6M26 33h6"></path></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="4"></rect><circle cx="24" cy="23" r="8"></circle><path d="M24 18v5l4 3M20 38h8"></path></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="34" rx="4"></rect><path d="M17 17h14M17 24h14M17 31h9M34 29l3 3-8 8h-3v-3z"></path></svg>',
+    '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 17h20l-5-5M33 31H13l5 5"></path><path d="M11 17h4M33 31h4"></path></svg>',
+  ];
+  return icons[index % icons.length];
+}
 
-function partnersSection(c, lang, prefix, data) {
-  if (!data.partners || !data.partners.length) return "";
-  const label = c.home.partners ? c.home.partners.title : "";
-  return `
-<section class="section partners-section">
+function serviceMarker(index) {
+  return `<span class="card-marker" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>`;
+}
+
+function ctaSection(c, alt = false) {
+  return `<section class="section${alt ? " alt" : ""}">
   <div class="container">
-    ${label ? `<p class="partners-label">${esc(label)}</p>` : ""}
-    <div class="partner-grid">
-      ${data.partners
-        .map((p) => {
-          const src = p.logo.replace(/^(\.\.\/)+/, "");
-          return `<div class="partner"><img src="${prefix}${src}" alt="${esc(p.name)}" loading="lazy"></div>`;
-        })
-        .join("\n      ")}
+    <div class="cta-strip">
+      <div>
+        <h2>${esc(c.cta.title)}</h2>
+        <p>${esc(c.cta.text)}</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">${esc(c.cta.button)}</a>
     </div>
   </div>
 </section>`;
@@ -177,6 +222,7 @@ function partnersSection(c, lang, prefix, data) {
 
 export function homeBody(c, lang, prefix, data) {
   const h = c.home;
+  const p = c.product;
   return `
 <section class="hero">
   <div class="container hero-grid">
@@ -184,12 +230,9 @@ export function homeBody(c, lang, prefix, data) {
       <p class="eyebrow">${esc(h.hero.eyebrow)}</p>
       <h1>${esc(h.hero.title)}</h1>
       <p class="lead">${esc(h.hero.lead)}</p>
-      <ul class="hero-points">
-        ${h.hero.points.map((p) => `<li>${esc(p)}</li>`).join("\n        ")}
-      </ul>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" href="${SITE.telegram}" target="_blank" rel="noopener">${esc(h.hero.primary)}</a>
-        <a class="btn btn-lg" href="${prefix}${lang}/services.html">${esc(h.hero.secondary)}</a>
+        <a class="btn btn-primary btn-lg" href="${SITE.productUrl}" target="_blank" rel="noopener noreferrer">${esc(h.hero.primary)}</a>
+        <a class="btn btn-lg" href="${prefix}${lang}/projects.html">${esc(h.hero.secondary)}</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -197,21 +240,32 @@ export function homeBody(c, lang, prefix, data) {
     </div>
   </div>
 </section>
-<section class="quick-section" aria-label="${esc(h.process.title)}">
-  <div class="container quick-grid">
-    ${h.quickFacts.map((item) => `<div class="quick-item"><h2>${esc(item.title)}</h2><p>${esc(item.text)}</p></div>`).join("\n    ")}
+<section class="quick-section" aria-labelledby="home-product-title">
+  <div class="container">
+    <div class="product-intro">
+      <h2 id="home-product-title">${esc(p.title)}</h2>
+      <p>${esc(p.lead)}</p>
+    </div>
+    <div class="quick-grid">
+      ${h.quickFacts.map((item) => `<div class="quick-item"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></div>`).join("\n      ")}
+    </div>
+    <div class="license-panel">
+      <p>${esc(p.license)}</p>
+      <a class="btn btn-primary" href="${SITE.productUrl}" target="_blank" rel="noopener noreferrer">${esc(h.hero.primary)}</a>
+    </div>
   </div>
 </section>
 <section class="section">
   <div class="container">
     <div class="section-head">
       <h2>${esc(h.services.title)}</h2>
-      ${h.services.lead ? `<p>${esc(h.services.lead)}</p>` : ""}
+      <p>${esc(h.services.lead)}</p>
     </div>
     <div class="service-grid">
       ${data.services
         .map(
-          (s) => `<a class="card" href="${prefix}${lang}/services.html">
+          (s, i) => `<a class="card service-card" href="${prefix}${lang}/services.html#${esc(s.id)}">
+        ${serviceMarker(i)}
         <h3>${esc(s.title[lang])}</h3>
         <p>${esc(s.text[lang])}</p>
       </a>`,
@@ -220,43 +274,10 @@ export function homeBody(c, lang, prefix, data) {
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <h2>${esc(h.cases.title)}</h2>
-      ${h.cases.lead ? `<p>${esc(h.cases.lead)}</p>` : ""}
-    </div>
-    <div class="cases-grid">
-      ${data.cases
-        .slice(0, 6)
-        .map(
-          (cs, i) => `<article class="case-card">
-        ${cs.image ? `<img src="${prefix}${cs.image}" alt="${esc(cs.title[lang])}" loading="lazy">` : ""}
-        <div class="body">
-          <h3>${esc(cs.title[lang])}</h3>
-          <p>${esc(cs.summary[lang])}</p>
-        </div>
-      </article>`,
-        )
-        .join("\n      ")}
-    </div>
-  </div>
-</section>
-${partnersSection(c, lang, prefix, data)}
-<section class="section">
-  <div class="container">
-    <div class="cta-strip">
-      <div>
-        <h3>${esc(h.cta.title)}</h3>
-        <p>${esc(h.cta.text)}</p>
-      </div>
-      <a class="btn btn-primary btn-lg" href="${SITE.telegram}" target="_blank" rel="noopener">${esc(h.cta.button)}</a>
-    </div>
-  </div>
-</section>`;
+${ctaSection(c)}`;
 }
 
-export function servicesBody(c, lang, prefix) {
+export function servicesBody(c, lang, prefix, data) {
   const p = c.servicesPage;
   return `
 <section class="page-hero">
@@ -267,33 +288,22 @@ export function servicesBody(c, lang, prefix) {
 </section>
 <section class="section">
   <div class="container service-grid">
-    ${p.items
+    ${data.services
       .map(
-        (s) => `<div class="card">
-      <h3>${esc(s.title)}</h3>
-      <p>${esc(s.text)}</p>
-      <ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-    </div>`,
+        (s, i) => `<article class="card service-card" id="${esc(s.id)}">
+      ${serviceMarker(i)}
+      <h2>${esc(s.title[lang])}</h2>
+      <p>${esc(s.text[lang])}</p>
+    </article>`,
       )
       .join("\n    ")}
   </div>
 </section>
-${p.topicsLink ? `<section class="section topics-bridge"><div class="container"><div class="cta-strip"><div><h3>${esc(p.topicsLink.title)}</h3><p>${esc(p.topicsLink.text)}</p></div><a class="btn" href="${prefix}${lang}/services/index.html">${esc(p.topicsLink.button)}</a></div></div></section>` : ""}
-<section class="section alt">
-  <div class="container">
-    <div class="cta-strip">
-      <div>
-        <h3>${esc(p.cta.title)}</h3>
-        <p>${esc(p.cta.text)}</p>
-      </div>
-      <a class="btn btn-primary btn-lg" href="${SITE.telegram}" target="_blank" rel="noopener">${esc(p.cta.button)}</a>
-    </div>
-  </div>
-</section>`;
+${ctaSection(c, true)}`;
 }
 
 export function projectsBody(c, lang, prefix, data) {
-  const p = c.projectsPage;
+  const p = c.product;
   return `
 <section class="page-hero">
   <div class="container">
@@ -306,9 +316,9 @@ export function projectsBody(c, lang, prefix, data) {
     ${data.cases
       .map(
         (cs, i) => `<article class="case-card">
-      ${cs.image ? `<img src="${prefix}${cs.image}" alt="${esc(cs.title[lang])}" loading="lazy">` : ""}
+      <div class="case-icon">${caseIcon(i)}</div>
       <div class="body">
-        <h3>${esc(cs.title[lang])}</h3>
+        <h2>${esc(cs.title[lang])}</h2>
         <p>${esc(cs.summary[lang])}</p>
       </div>
     </article>`,
@@ -318,18 +328,18 @@ export function projectsBody(c, lang, prefix, data) {
 </section>
 <section class="section alt">
   <div class="container">
-    <div class="cta-strip">
-      <div>
-        <h3>${esc(p.cta.title)}</h3>
-        <p>${esc(p.cta.text)}</p>
+    <div class="license-panel license-panel-large">
+      <p>${esc(p.license)}</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="${SITE.productUrl}" target="_blank" rel="noopener noreferrer">${esc(c.home.hero.primary)}</a>
+        <a class="btn btn-lg" href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">${esc(c.headerCta)}</a>
       </div>
-      <a class="btn btn-primary btn-lg" href="${SITE.telegram}" target="_blank" rel="noopener">${esc(p.cta.button)}</a>
     </div>
   </div>
 </section>`;
 }
 
-export function contactsBody(c) {
+export function contactsBody(c, lang) {
   const p = c.contactsPage;
   return `
 <section class="page-hero">
@@ -341,14 +351,19 @@ export function contactsBody(c) {
 <section class="section">
   <div class="container">
     <div class="contact-grid">
-      <div class="contact-block"><h3>${esc(p.blocks.telegram)}</h3><a href="${SITE.telegram}" target="_blank" rel="noopener">@bitstreamuz</a></div>
-      <div class="contact-block"><h3>${esc(p.blocks.email)}</h3><a href="mailto:${SITE.email}">${SITE.email}</a></div>
-      <div class="contact-block"><h3>${esc(p.blocks.phone)}</h3><a href="${tel(SITE.phone)}">${SITE.phone}</a><br><a href="${tel(SITE.phone2)}">${SITE.phone2}</a></div>
-      <div class="contact-block"><h3>${esc(p.blocks.instagram)}</h3><a href="${SITE.instagram}" target="_blank" rel="noopener">@bitstreamuz</a></div>
+      <div class="contact-block"><h2>${esc(p.blocks.telegram)}</h2><a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">@bitstreamuz</a></div>
+      <div class="contact-block"><h2>${esc(p.blocks.email)}</h2><a href="mailto:${SITE.email}">${SITE.email}</a></div>
+      <div class="contact-block"><h2>${esc(p.blocks.phone)}</h2><a href="${tel(SITE.phone)}">${SITE.phone}</a><a href="${tel(SITE.phone2)}">${SITE.phone2}</a></div>
+      <div class="contact-block"><h2>${esc(p.blocks.instagram)}</h2><a href="${SITE.instagram}" target="_blank" rel="noopener noreferrer">@bitstreamuz</a></div>
+      <div class="contact-block"><h2>${esc(p.blocks.address)}</h2><span class="contact-value">${esc(SITE.address[lang])}</span></div>
     </div>
     <div class="promise">${esc(p.promise)}</div>
   </div>
 </section>`;
+}
+
+function linkMkadr(text) {
+  return esc(text).replace(/mkadr/g, `<a href="${SITE.productUrl}" target="_blank" rel="noopener noreferrer">mkadr</a>`);
 }
 
 export function aboutBody(c) {
@@ -357,16 +372,16 @@ export function aboutBody(c) {
 <section class="page-hero">
   <div class="container">
     <h1>${esc(p.title)}</h1>
-    <p>${esc(p.lead)}</p>
+    <p>${linkMkadr(p.lead)}</p>
   </div>
 </section>
 <section class="section">
-  <div class="container" style="max-width:46em">
+  <div class="container narrow">
     ${p.blocks
       .map(
         (b) => `<div class="about-block">
-      <h3>${esc(b.title)}</h3>
-      <p>${esc(b.text)}</p>
+      <h2>${esc(b.title)}</h2>
+      <p>${linkMkadr(b.text)}</p>
     </div>`,
       )
       .join("\n    ")}
@@ -374,54 +389,4 @@ export function aboutBody(c) {
 </section>`;
 }
 
-export function landingBody(c, lang, frag) {
-  const L = c.landing;
-  return `
-<section class="article-hero">
-  <div class="container">
-    <nav class="breadcrumbs">
-      <a href="../index.html">${esc(L.labels.breadcrumbHome)}</a> ·
-      <a href="index.html">${esc(L.labels.breadcrumbServices)}</a>
-    </nav>
-    <h1>${esc(frag.h1)}</h1>
-    <p class="article-intro">${esc(frag.description)}</p>
-  </div>
-</section>
-<div class="container">
-  <div class="article-body">
-    ${frag.body}
-    <div class="cta-strip">
-      <div>
-        <h3>${esc(L.ctaTitle)}</h3>
-        <p>${esc(L.ctaText)}</p>
-      </div>
-      <a class="btn btn-primary btn-lg" href="${SITE.telegram}" target="_blank" rel="noopener">${esc(L.ctaButton)}</a>
-    </div>
-  </div>
-</div>`;
-}
-
-export function articleIndexBody(c, lang, frags) {
-  const L = c.landing;
-  return `
-<section class="page-hero">
-  <div class="container">
-    <h1>${esc(L.labels.breadcrumbServices)}</h1>
-    <p>${esc(c.servicesPage.lead)}</p>
-  </div>
-</section>
-<section class="section">
-  <div class="container service-grid">
-    ${frags
-      .map(
-        (f) => `<a class="card" href="${f.slug}.html">
-      <h3>${esc(f.h1)}</h3>
-      <p>${esc(f.description)}</p>
-    </a>`,
-      )
-      .join("\n    ")}
-  </div>
-</section>`;
-}
-
-export { SITE, esc };
+export { esc };

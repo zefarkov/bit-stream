@@ -3,241 +3,142 @@
   "langName": "EN",
   "meta": {
     "home": {
-      "title": "BITSTREAM — servers, networks and IT support",
-      "description": "Setup and support for servers, office networks, Wi-Fi, cameras and phone systems. Tashkent and remote."
-    },
-    "services": {
-      "title": "Business IT services — BITSTREAM",
-      "description": "Servers, networks, Wi-Fi, backups, cameras and office phone systems."
+      "title": "BITSTREAM — Developer and publisher of mkadr",
+      "description": "BITSTREAM develops and publishes mkadr, a cloud platform for time tracking, shift scheduling and timesheet integration with 1C."
     },
     "projects": {
-      "title": "IT tasks we handle — BITSTREAM",
-      "description": "Examples of server, network, camera, phone and backup work."
+      "title": "mkadr — Time tracking and shift scheduling | BITSTREAM",
+      "description": "Plan shifts, compare mobile clock-ins with schedules and send timesheet data to 1C. Subscription pricing depends on the number of active employees."
     },
-    "contacts": {
-      "title": "Contact BITSTREAM",
-      "description": "Get in touch on Telegram, by phone or email. Tell us what you need fixed or set up."
+    "services": {
+      "title": "Software development and support | BITSTREAM",
+      "description": "Explore how BITSTREAM publishes SaaS products, builds web and mobile apps, integrates mkadr with 1C via REST API and supports users."
     },
     "about": {
-      "title": "About BITSTREAM",
-      "description": "We set up and support servers, networks and other business IT systems."
+      "title": "About BITSTREAM — Tashkent, Uzbekistan",
+      "description": "BITSTREAM LLC develops, publishes and supports mkadr, a cloud HRM and workforce management platform for businesses."
+    },
+    "contacts": {
+      "title": "Contact BITSTREAM — Request a mkadr demo",
+      "description": "Contact the BITSTREAM team in Tashkent about a mkadr demo, subscription terms or integration with 1C."
+    },
+    "links": {
+      "title": "BITSTREAM and mkadr — Official links",
+      "description": "Visit the mkadr website and find official BITSTREAM contact details and social channels."
+    },
+    "rahmat": {
+      "title": "Get in touch with the mkadr team | BITSTREAM",
+      "description": "Message BITSTREAM to arrange a demonstration of mkadr."
+    },
+    "notFound": {
+      "title": "Page not found | BITSTREAM",
+      "description": "Check the address or return to the BITSTREAM homepage."
     }
   },
+  "navLabels": [
+    "Services",
+    "About us",
+    "Contact"
+  ],
   "nav": [
+    {
+      "href": "projects.html",
+      "label": "mkadr"
+    },
     {
       "href": "services.html",
       "label": "Services"
     },
     {
-      "href": "projects.html",
-      "label": "Typical tasks"
+      "href": "about.html",
+      "label": "About us"
     },
     {
       "href": "contacts.html",
       "label": "Contact"
     }
   ],
-  "headerCta": "Discuss a problem",
+  "headerCta": "Request a demo",
   "home": {
     "hero": {
-      "eyebrow": "IT integrator · Tashkent",
-      "title": "Your IT just works.",
-      "lead": "Servers, networks, CCTV, telephony — we design, deploy and support.",
-      "primary": "Message us on Telegram",
-      "secondary": "Explore services",
-      "points": [
-        "One team for all your IT",
-        "Price and timeline agreed upfront",
-        "We stay reachable after launch"
-      ]
-    },
-    "services": {
-      "title": "What we do",
-      "lead": "From a single workstation to a full server room.",
-      "linkLabel": "All services"
-    },
-    "process": {
-      "title": "How we work",
-      "lead": "",
-      "steps": [
-        {
-          "title": "Understand the task",
-          "text": "What exists and what needs to work."
-        },
-        {
-          "title": "Propose a solution",
-          "text": "Options, price and timeline upfront."
-        },
-        {
-          "title": "Deploy",
-          "text": "Configure and test under real load."
-        },
-        {
-          "title": "Support",
-          "text": "We stay reachable, systems stay monitored."
-        }
-      ]
-    },
-    "cases": {
-      "title": "Typical work",
-      "lead": "What we do every day — on real hardware.",
-      "linkLabel": "All case studies"
-    },
-    "cta": {
-      "title": "Have a task?",
-      "text": "Describe what you need. We will propose a plan and timeline.",
-      "button": "Describe the issue"
+      "eyebrow": "BITSTREAM · Tashkent",
+      "title": "We develop and publish business software",
+      "lead": "Our flagship product, mkadr, helps companies plan shifts, track working hours and send timesheet data to 1C.",
+      "primary": "Visit mkadr.uz",
+      "secondary": "How mkadr works"
     },
     "quickFacts": [
       {
-        "title": "We dig in",
-        "text": "What exists and what needs to work."
+        "title": "Managers",
+        "text": "Assign shifts and see who has clocked in."
       },
       {
-        "title": "We plan",
-        "text": "Solution, price and timeline upfront."
+        "title": "Employees",
+        "text": "Clock in and out using the mobile app."
       },
       {
-        "title": "We deliver",
-        "text": "Works — documented and handed over."
+        "title": "HR and accounting",
+        "text": "Check timesheets against schedules and send the data to 1C."
       }
     ],
-    "partners": {
-      "title": "Who we work with"
+    "services": {
+      "title": "What we do",
+      "lead": "How we develop and support mkadr."
     }
+  },
+  "product": {
+    "title": "mkadr — Time tracking and shift scheduling",
+    "lead": "mkadr is a cloud platform for HR and workforce management (HRM/WFM). Managers plan shifts, employees clock in and out, and HR reviews timesheets in one place.",
+    "license": "A subscription grants your company a non-exclusive licence to use mkadr. Pricing depends on the number of active employees."
   },
   "servicesPage": {
-    "title": "Services",
-    "lead": "One-off fixes or ongoing IT support. Whatever you need.",
-    "items": [
-      {
-        "title": "IT support for staff",
-        "text": "Help when a computer, app or account stops working.",
-        "bullets": [
-          "Staff IT help",
-          "Computer and software setup",
-          "Ongoing support by agreement"
-        ]
-      },
-      {
-        "title": "Servers and shared files",
-        "text": "We set up servers, shared folders and staff access.",
-        "bullets": [
-          "Windows and Linux",
-          "User accounts and permissions",
-          "Shared folders and internal services"
-        ]
-      },
-      {
-        "title": "Networks and Wi-Fi",
-        "text": "We fix connection issues and set up office networks.",
-        "bullets": [
-          "Routers, switches and Wi-Fi",
-          "VPN for staff and branches",
-          "Guest networks and access security"
-        ]
-      },
-      {
-        "title": "Virtual servers",
-        "text": "Run several systems on one server and monitor usage.",
-        "bullets": [
-          "Proxmox or VMware",
-          "Resource allocation",
-          "Alerts when something goes wrong"
-        ]
-      },
-      {
-        "title": "Backups and recovery",
-        "text": "We set up backups and check that files can be restored.",
-        "bullets": [
-          "What to back up and when",
-          "Where to keep copies",
-          "Test restores"
-        ]
-      },
-      {
-        "title": "Cameras and access control",
-        "text": "We install and set up cameras, turnstiles and entry systems.",
-        "bullets": [
-          "IP cameras and recording",
-          "Turnstiles and staff access",
-          "System testing"
-        ]
-      },
-      {
-        "title": "Office phones",
-        "text": "We set up extensions and incoming call handling.",
-        "bullets": [
-          "IP telephony and FreePBX",
-          "Forwarding and call queues",
-          "Recording if needed"
-        ]
-      }
-    ],
-    "cta": {
-      "title": "Not sure what is wrong?",
-      "text": "Tell us what you see. We’ll help work it out.",
-      "button": "Message us"
-    }
+    "title": "What we do",
+    "lead": "One team publishes mkadr, builds its web and mobile apps, connects it to 1C and supports users."
   },
-  "projectsPage": {
-    "title": "Examples of work",
-    "lead": "The sort of work we can do. These are examples, not client case studies.",
-    "cta": {
-      "title": "Have a similar task?",
-      "text": "Tell us what you need.",
-      "button": "Get in touch"
-    }
+  "aboutPage": {
+    "title": "About BITSTREAM",
+    "lead": "BITSTREAM LLC is a software developer and publisher based in Tashkent, Uzbekistan.",
+    "blocks": [
+      {
+        "title": "Our product",
+        "text": "The founders of BITSTREAM built mkadr to give companies a single place to compare planned shifts with actual hours worked."
+      },
+      {
+        "title": "How we work",
+        "text": "We develop the platform, release updates and help customers set up time tracking and data exchange with 1C."
+      }
+    ]
   },
   "contactsPage": {
-    "title": "Contact",
-    "lead": "Message us on Telegram, call or send an email.",
+    "title": "Contact us",
+    "lead": "Get in touch about a mkadr demo, subscription terms or 1C integration.",
+    "promise": "To help us prepare a demo, tell us how many employees you have and how you organise shifts.",
     "blocks": {
       "telegram": "Telegram",
       "email": "Email",
       "phone": "Phone",
       "instagram": "Instagram",
       "address": "Office"
-    },
-    "promise": "If it’s urgent, say so in your message. We’ll confirm when we can respond."
+    }
   },
-  "aboutPage": {
-    "title": "About us",
-    "lead": "BITSTREAM sets up and supports business computers, networks and servers.",
-    "blocks": [
-      {
-        "title": "Check before replacing",
-        "text": "We find the cause before suggesting new equipment."
-      },
-      {
-        "title": "Keep it clear",
-        "text": "We explain what we’ll do and why, and hand over the relevant access details."
-      },
-      {
-        "title": "Remote or on-site",
-        "text": "Some issues can be fixed remotely. Others need a visit."
-      }
-    ]
+  "cta": {
+    "title": "Want to see mkadr in action?",
+    "text": "Tell us about your shift patterns. We’ll show you how to build a schedule and check timesheets.",
+    "button": "Message us on Telegram"
   },
   "footer": {
-    "tagline": "Servers, networks and IT support for businesses.",
+    "tagline": "Developer and publisher of the mkadr cloud platform.",
     "servicesTitle": "Services",
-    "services": [
-      "Employee IT support",
-      "Servers",
-      "Networks and Wi-Fi",
-      "Backups"
-    ],
     "contactTitle": "Contact",
     "linksTitle": "Company",
     "links": [
       {
-        "href": "projects.html",
-        "label": "Typical tasks"
+        "href": "https://mkadr.uz/",
+        "label": "mkadr"
       },
       {
         "href": "about.html",
-        "label": "About"
+        "label": "About us"
       },
       {
         "href": "contacts.html",
@@ -245,17 +146,6 @@
       }
     ],
     "copyright": "© 2026 BITSTREAM"
-  },
-  "landing": {
-    "relatedTitle": "Related services",
-    "ctaTitle": "Need a hand?",
-    "ctaText": "Tell us what is not working or what you need set up.",
-    "ctaButton": "Message us",
-    "backToServices": "All topics",
-    "labels": {
-      "breadcrumbHome": "Home",
-      "breadcrumbServices": "Topics"
-    }
   },
   "misc": {
     "chooseLanguage": "Choose your language",

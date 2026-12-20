@@ -1,13 +1,22 @@
 /* TEAM */
 Brand: BITSTREAM
+Product: mkadr
 Site: https://bit-stream.uz/
+Product site: https://mkadr.uz/
 Location: Tashkent, Uzbekistan
 Contact: info@bit-stream.uz
+Legal: BITSTREAM LLC · TIN (STIR) 312943133 · Tashkent, Uzbekistan
 
 /* SERVICES */
-Business IT infrastructure
-Servers, networking, security, backup, monitoring, IP telephony
+SaaS publishing
+Web and mobile development
+1C integration via REST API
+Software support
 
 /* TECH */
-Static multilingual website
-Dark/light theme enabled
+Static multilingual website: EN, RU, UZ
+Text sources: build/content/*.json and assets/data/*.json
+Build command: node build.mjs
+Indexed pages: index, services, projects, about and contacts for each language
+Sitemap: 15 HTTPS URLs
+Link hub, rahmat pages, redirects, generator and 404 are not indexed

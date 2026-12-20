@@ -1,74 +1,54 @@
 [
   {
+    "id": "saas",
     "title": {
-      "ru": "Серверы и общие файлы",
-      "uz": "Serverlar va umumiy fayllar",
-      "en": "Servers and shared files"
+      "ru": "Выпуск SaaS-продуктов",
+      "uz": "SaaS mahsulotlarini chiqarish",
+      "en": "SaaS publishing"
     },
     "text": {
-      "ru": "Windows и Linux: учетные записи, общие папки, печать и доступ к внутренним сервисам.",
-      "uz": "Windows va Linux: foydalanuvchilar, umumiy papkalar, printer va ichki xizmatlarga kirish.",
-      "en": "Windows and Linux: user accounts, shared folders, printing and access to internal services."
+      "ru": "Разрабатываем и выпускаем mkadr. Компании получают доступ к платформе по подписке и используют её через браузер и мобильное приложение.",
+      "uz": "mkadr platformasini ishlab chiqamiz va yangilab boramiz. Korxonalar obuna asosida brauzer va mobil ilova orqali platformadan foydalanadi.",
+      "en": "We develop and publish mkadr. A subscription gives companies access to the platform through a browser and a mobile app."
     }
   },
   {
+    "id": "web-mobile",
     "title": {
-      "ru": "Сети и Wi-Fi",
-      "uz": "Tarmoq va Wi-Fi",
-      "en": "Networks and Wi-Fi"
+      "ru": "Веб- и мобильная разработка",
+      "uz": "Veb va mobil ilovalar yaratish",
+      "en": "Web and mobile development"
     },
     "text": {
-      "ru": "Проверка связности, настройка маршрутизаторов, VPN и разделение доступа в офисной сети.",
-      "uz": "Internet ulanishini tekshirish, router va VPN sozlash, ofis tarmog‘ida kirishni ajratish.",
-      "en": "Connection checks, router setup, VPN and separation of access across the office network."
+      "ru": "Создаём веб-интерфейс для тех, кто планирует смены и ведёт табель, и мобильное приложение для сотрудников.",
+      "uz": "Smenalarni rejalashtirish va tabel yuritish uchun veb-ilova, xodimlar uchun esa mobil ilova ishlab chiqamiz.",
+      "en": "We build a web app for managers who plan shifts and review timesheets, and a mobile app for employees."
     }
   },
   {
+    "id": "api-1c",
     "title": {
-      "ru": "Виртуальные серверы",
-      "uz": "Virtual serverlar",
-      "en": "Virtual servers"
+      "ru": "Интеграция с 1С через REST API",
+      "uz": "REST API orqali 1C bilan integratsiya",
+      "en": "1C integration via REST API"
     },
     "text": {
-      "ru": "Размещение рабочих систем на Proxmox или VMware и контроль нагрузки на оборудование.",
-      "uz": "Proxmox yoki VMware’da tizimlarni joylashtirish va server yuklamasini kuzatish.",
-      "en": "Host business systems on Proxmox or VMware and track resource usage."
+      "ru": "Настраиваем передачу данных об отработанном времени из mkadr в 1С, чтобы бухгалтеру не приходилось вводить их повторно.",
+      "uz": "Ishlangan vaqt haqidagi ma’lumotlarni mkadr platformasidan 1C tizimiga uzatishni sozlaymiz. Buxgalter ularni qayta kiritmaydi.",
+      "en": "We connect mkadr to 1C so accounting teams can use recorded working hours without entering them a second time."
     }
   },
   {
+    "id": "support",
     "title": {
-      "ru": "Резервные копии",
-      "uz": "Zaxira nusxalar",
-      "en": "Backups and recovery"
+      "ru": "Сопровождение ПО",
+      "uz": "Dasturiy ta’minotni qo‘llab-quvvatlash",
+      "en": "Software support"
     },
     "text": {
-      "ru": "Что копировать, где хранить и как восстановить данные после сбоя.",
-      "uz": "Nimani nusxalash, qayerda saqlash va nosozlikdan keyin qanday tiklash.",
-      "en": "What to back up, where to store copies and how to recover after a failure."
-    }
-  },
-  {
-    "title": {
-      "ru": "Камеры и доступ",
-      "uz": "Kamera va kirish nazorati",
-      "en": "Cameras and access control"
-    },
-    "text": {
-      "ru": "Видеонаблюдение, турникеты и права входа под задачи конкретного объекта.",
-      "uz": "Obyektga mos videokuzatuv, turniket va kirish huquqlarini sozlash.",
-      "en": "Surveillance, turnstiles and entry permissions configured for your site."
-    }
-  },
-  {
-    "title": {
-      "ru": "Офисная телефония",
-      "uz": "Ofis telefoniyasi",
-      "en": "Office telephony"
-    },
-    "text": {
-      "ru": "Внутренние номера, очереди, переадресация и запись звонков при необходимости.",
-      "uz": "Ichki raqamlar, qo‘ng‘iroqlar navbati, yo‘naltirish va zarur bo‘lsa yozib olish.",
-      "en": "Extensions, queues, forwarding and call recording where needed."
+      "ru": "Помогаем настроить mkadr под график компании, отвечаем на вопросы пользователей, исправляем ошибки и выпускаем обновления.",
+      "uz": "mkadr platformasini korxonaning ish jadvaliga moslashga yordam beramiz, foydalanuvchilar savollariga javob beramiz, xatolarni tuzatamiz va yangilanishlar chiqaramiz.",
+      "en": "We help companies set up mkadr for their shift patterns, answer user questions, fix issues and release updates."
     }
   }
 ]
