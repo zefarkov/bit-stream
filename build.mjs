@@ -82,7 +82,6 @@ function rootRedirect() {
 <meta name="description" content="${esc(rootDescription)}">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="${SITE.domain}/">
-<meta http-equiv="refresh" content="0; url=en/index.html">
 <link rel="alternate" hreflang="uz" href="${SITE.domain}/uz/index.html">
 <link rel="alternate" hreflang="ru" href="${SITE.domain}/ru/index.html">
 <link rel="alternate" hreflang="en" href="${SITE.domain}/en/index.html">

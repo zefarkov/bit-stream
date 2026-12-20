@@ -9,6 +9,7 @@ export const SITE = {
   legalName: company.full_name,
   legalNames: company.legalNames,
   taxId: company.taxId,
+  oked: company.oked,
   domain: `https://${domainHost}`,
   productUrl: company.productUrl,
   email: company.email,
@@ -125,7 +126,8 @@ function header(c, lang, prefix, pagePath) {
 
 export function legalParts(lang) {
   const taxLabel = lang === "ru" ? "ИНН (STIR)" : lang === "uz" ? "STIR" : "TIN (STIR)";
-  return [SITE.legalNames[lang] || SITE.legalNames.en, `${taxLabel} ${SITE.taxId}`, SITE.address[lang] || SITE.address.en];
+  const activityLabel = lang === "ru" ? "ОКЭД" : lang === "uz" ? "IFUT" : "OKED";
+  return [SITE.legalNames[lang] || SITE.legalNames.en, `${taxLabel} ${SITE.taxId}`, `${activityLabel} ${SITE.oked}`, SITE.address[lang] || SITE.address.en];
 }
 
 export function legalLine(lang) {
@@ -133,8 +135,8 @@ export function legalLine(lang) {
 }
 
 export function legalHtml(lang) {
-  const [name, tax, address] = legalParts(lang);
-  return `<div class="footer-legal"><span>${esc(name)}</span> · <span class="tax-id">${esc(tax)}</span> · <span>${esc(address)}</span></div>`;
+  const [name, tax, activity, address] = legalParts(lang);
+  return `<div class="footer-legal"><span>${esc(name)}</span> · <span class="tax-id">${esc(tax)}</span> · <span>${esc(activity)}</span> · <span>${esc(address)}</span></div>`;
 }
 
 function footer(c, lang, prefix, data) {
